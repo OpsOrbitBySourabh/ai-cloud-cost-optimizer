@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-cloud-cost-optimizer
+  labels:
+    app: ai-cloud-cost-optimizer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-cloud-cost-optimizer
+  template:
+    metadata:
+      labels:
+        app: ai-cloud-cost-optimizer
+    spec:
+      containers:
+        - name: api
+          image: REPLACE_WITH_YOUR_IMAGE
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OPENAI_MODEL
+              value: "gpt-4.1-mini"
+            - name: METRICS_DAYS
+              value: "7"
+            # Prefer setting OPENAI_API_KEY via Secret
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openai-secret
+                  key: OPENAI_API_KEY
+            # Azure target - fill as needed
+            - name: AKS_RESOURCE_ID
+              value: ""
+            # Auth mode: set to 1 when using managed identity in AKS
+            - name: USE_MANAGED_IDENTITY
+              value: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: openai-secret
+type: Opaque
+stringData:
+  OPENAI_API_KEY: "REPLACE_ME"

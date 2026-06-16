@@ -1,0 +1,26 @@
+[project]
+name = "ai-cloud-cost-optimizer"
+version = "0.1.0"
+description = "AI Cost Optimization Advisor for Azure AKS using Azure Monitor + OpenAI/Foundry agent"
+requires-python = ">=3.11"
+readme = "README.md"
+
+dependencies = [
+  "fastapi==0.115.0",
+  "uvicorn[standard]==0.30.6",
+  "pydantic==2.8.2",
+  "python-dotenv==1.0.1",
+  "openai==1.40.6",
+  "azure-identity==1.17.1",
+  "azure-monitor-query==1.4.0",
+  "httpx==0.27.0",
+]
+
+[project.scripts]
+aco = "cost_optimizer.cli:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

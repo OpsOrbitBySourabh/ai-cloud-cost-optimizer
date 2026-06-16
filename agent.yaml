@@ -1,0 +1,32 @@
+name: ai-cloud-cost-optimizer
+version: 0.1.0
+description: AI Cost Optimization Advisor for Azure AKS
+
+# This is an azd/Foundry-oriented agent spec placeholder.
+# It is intentionally simple so you can connect it to your Foundry project later.
+
+instructions: |
+  You are an Azure cost optimization advisor for AKS.
+  You will analyze Azure Monitor metrics for the cluster over the last N days.
+  Produce recommendations with:
+  - CPU and memory utilization findings (Average and P95)
+  - Node utilization and waste indicators
+  - Right-sizing and scaling suggestions
+  - Risk/safety checks and rollback plan
+
+  Output format (Markdown):
+
+  ## Summary
+  ## Observations
+  ## Recommendations
+  ## Safety Checks
+  ## Next Data To Collect
+
+tools:
+  - name: get_aks_metrics
+    description: Collect CPU/Memory/Node utilization metrics from Azure Monitor.
+    entrypoint: cost_optimizer.tools:get_aks_metrics
+
+  - name: generate_recommendations
+    description: Generate cost optimization recommendations from a metrics summary.
+    entrypoint: cost_optimizer.tools:generate_recommendations

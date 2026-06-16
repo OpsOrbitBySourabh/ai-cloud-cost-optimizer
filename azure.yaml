@@ -1,0 +1,8 @@
+name: ai-cloud-cost-optimizer
+
+# azd project skeleton (lightweight). You can extend this after provisioning Foundry resources.
+services:
+  api:
+    project: .
+    language: python
+    host: containerapp
